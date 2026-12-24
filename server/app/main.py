@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import api_router
 from app.core.config import settings
-from app.core.database import Base, check_database_connection, engine
+from app.core.database import check_database_connection, engine
 
 logger = logging.getLogger(__name__)
 
@@ -16,8 +16,7 @@ logger = logging.getLogger(__name__)
 async def lifespan(_app: FastAPI):
     try:
         check_database_connection()
-        Base.metadata.create_all(bind=engine)
-        logger.info("Database connection verified and tables initialized")
+        logger.info("Database connection verified")
     except Exception:
         engine.dispose()
         raise

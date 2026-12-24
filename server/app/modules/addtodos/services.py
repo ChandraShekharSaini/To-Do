@@ -8,7 +8,7 @@ from app.modules.users.models import User
 
 
 def save_todo(db: Session, payload: TodoCreate) -> Todo | None:
-    if db.get(User, payload.user_id) is None:
+    if payload.user_id is not None and db.get(User, payload.user_id) is None:
         return None
 
     todo = Todo(todo=payload.todo, user_id=payload.user_id)

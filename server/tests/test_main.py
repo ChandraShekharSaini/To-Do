@@ -56,6 +56,19 @@ def test_save_todo_endpoint_saves_todo(db_session):
     db_session.commit.assert_called_once()
 
 
+def test_save_todo_endpoint_allows_anonymous_todo(db_session):
+    response = client.post(
+        "/api/v1/save",
+        json={"todo": "Buy milk"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["user_id"] is None
+    saved_todo = db_session.add.call_args.args[0]
+    assert saved_todo.user_id is None
+    db_session.get.assert_not_called()
+
+
 def test_save_todo_endpoint_rejects_blank_value(db_session):
     response = client.post(
         "/api/v1/save",
@@ -76,6 +89,77 @@ def test_save_todo_endpoint_rejects_unknown_user(db_session):
 
     assert response.status_code == 404
     assert response.json() == {"detail": "User not found"}
+
+
+def test_delete_todo_endpoint_deletes_existing_todo(db_session):
+    todo = Todo(id=1, todo="Buy milk", user_id=None, completed=False)
+    db_session.get.return_value = todo
+
+    response = client.delete("/api/v1/todos/1")
+
+    assert response.status_code == 204
+    db_session.get.assert_called_once_with(Todo, 1)
+    db_session.delete.assert_called_once_with(todo)
+    db_session.commit.assert_called_once()
+
+
+def test_delete_todo_endpoint_returns_404_for_missing_todo(db_session):
+    db_session.get.return_value = None
+
+    response = client.delete("/api/v1/todos/999")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "To-do not found"}
+    db_session.delete.assert_not_called()
+    db_session.commit.assert_not_called()
+
+
+def test_cors_preflight_allows_vite_origin():
+    response = client.options(
+        "/api/v1/save",
+        headers={
+            "Origin": "http://localhost:5174",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+
+    assert response.status_code == 200
+    assert (
+        response.headers["access-control-allow-origin"]
+        == "http://localhost:5174"
+    )
+
+
+def test_user_can_fetch_multiple_todos(db_session):
+    timestamp = datetime(2026, 1, 1, 12, 0)
+    db_session.scalars.return_value.all.return_value = [
+        Todo(
+            id=1,
+            todo="First task",
+            user_id=1,
+            completed=False,
+            created_at=timestamp,
+            updated_at=timestamp,
+        ),
+        Todo(
+            id=2,
+            todo="Second task",
+            user_id=1,
+            completed=False,
+            created_at=timestamp,
+            updated_at=timestamp,
+        ),
+    ]
+
+    response = client.get("/api/v1/users/1/todos")
+
+    assert response.status_code == 200
+    assert [todo["todo"] for todo in response.json()] == [
+        "First task",
+        "Second task",
+    ]
+    assert all(todo["user_id"] == 1 for todo in response.json())
 
 
 def test_create_user_returns_generated_id(db_session):
