@@ -49,10 +49,4 @@ Open the Vite URL shown in the terminal. The frontend calls the API at `http://l
 
 The frontend displays tasks added in the current page session; it does not fetch the saved list after a refresh.
 
-## Tests
 
-From the `server` directory:
-
-```powershell
-uv run pytest
-```
