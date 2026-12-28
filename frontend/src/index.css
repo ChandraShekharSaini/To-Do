@@ -1,0 +1,160 @@
+:root {
+  font-family: "Segoe UI", sans-serif;
+  color: #202a3b;
+  background: #f4f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #7182e9;
+  outline-offset: 2px;
+}
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+  place-items: start center;
+}
+
+.todo-card {
+  width: min(100%, 560px);
+  margin-top: 9vh;
+  padding: 32px;
+  border: 1px solid #e6eaf1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 36px #26375b0d;
+}
+
+.todo-card h1 {
+  margin: 0 0 24px;
+  font-size: 28px;
+}
+
+.todo-form {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #dce1ea;
+  border-radius: 9px;
+  color: inherit;
+}
+
+.todo-form button {
+  padding: 0 20px;
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  background: #5368e8;
+  font-weight: 600;
+}
+
+.todo-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.error {
+  margin: 14px 0 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.empty-message {
+  margin: 28px 0 4px;
+  color: #7c8798;
+  text-align: center;
+}
+
+.todo-list {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-row {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 14px;
+  border: 1px solid #e6eaf1;
+  border-radius: 9px;
+}
+
+.todo-row span {
+  overflow-wrap: anywhere;
+}
+
+.todo-row button {
+  flex: 0 0 auto;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  color: #a13737;
+  background: #fff1f0;
+  font-size: 13px;
+}
+
+.todo-row button:disabled {
+  cursor: wait;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 14px;
+  }
+
+  .todo-card {
+    margin-top: 5vh;
+    padding: 22px 18px;
+  }
+
+  .todo-card h1 {
+    font-size: 24px;
+  }
+
+  .todo-form button {
+    padding: 0 14px;
+  }
+}
