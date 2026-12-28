@@ -98,16 +98,24 @@ function DashboardPage() {
         {errorMessage && <p role="alert">{errorMessage}</p>}
         {successMessage && <p role="status">{successMessage}</p>}
 
-        <ul className="todo-list" style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+        <ul
+          className="todo-list"
+          style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}
+        >
           {toDoList.map((todo) => (
             <li
-              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "0.75rem" }}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "10px",
+                padding: "0.75rem",
+              }}
               key={todo.id}
             >
               <div className="todo-title">{todo.todo}</div>
               <button
                 type="button"
-
                 onClick={() => deleteHandler(todo.id)}
                 disabled={deletingTodoId !== null}
                 aria-label={`Delete ${todo.todo}`}

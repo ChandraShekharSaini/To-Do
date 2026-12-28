@@ -1,17 +1,13 @@
 import React, { Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-const SignUpPage = React.lazy(() => import("../pages/SignUpPage"));
-const LoginPage = React.lazy(() => import("../pages/LoginPage"));
-const DashboardPage = React.lazy(() => import("../pages/DasbordPage"));
+const Home = React.lazy(() => import("../pages/Home"));
 export default function AppRouter() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<p className="loading-page">Loading your tasks…</p>}>
         <Routes>
-          <Route path="/" element={<SignUpPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/" element={<Home />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

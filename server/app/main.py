@@ -38,9 +38,11 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.FRONTEND_URL],
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1):517[34]$",
     allow_methods=["POST", "GET", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+
 app.include_router(api_router)
 
 

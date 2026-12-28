@@ -92,6 +92,25 @@ def test_save_todo_endpoint_rejects_unknown_user(db_session):
 
 
 def test_delete_todo_endpoint_deletes_existing_todo(db_session):
+    response = client.delete("/api/v1/todos/1")
+
+    assert response.status_code == 204
+    db_session.get.assert_called_once_with(Todo, 1)
+    db_session.delete.assert_called_once()
+    db_session.commit.assert_called_once()
+
+
+def test_delete_todo_endpoint_returns_404_for_missing_todo(db_session):
+    db_session.get.return_value = None
+
+    response = client.delete("/api/v1/todos/999")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "To-do not found"}
+    db_session.delete.assert_not_called()
+
+
+def test_delete_todo_endpoint_deletes_existing_todo(db_session):
     todo = Todo(id=1, todo="Buy milk", user_id=None, completed=False)
     db_session.get.return_value = todo
 
